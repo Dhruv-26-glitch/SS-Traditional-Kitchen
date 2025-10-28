@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Traditional Kitchen - Homemade Urad Dal Kaddu Badi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root Variables & Reset --- */
+        :root {
+            --primary-color: #A0522D; 
+            --secondary-color: #FFD700; 
+            --text-color: #333;
+            --light-bg: #F9F4E9;
+            --dark-bg: #5D4037;
+            --header-bg: #FFF8E1; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Typography & Headings --- */
+        h1 {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            transition: color 0.3s;
+            animation: none;
+            /* Ensures name is visible */
+            display: block; 
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--dark-bg);
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+        .primary-btn:hover {
+            background-color: var(--dark-bg);
+            border-color: var(--dark-bg);
+        }
+
+        .secondary-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-bg);
+            border: 2px solid var(--secondary-color);
+        }
+        .secondary-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--header-bg); 
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; 
+        }
+
+        /* FIXED: Logo and Name Wrapper Styling */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* --- Logo Styling --- */
+        .logo-image {
+            height: 50px; 
+            width: auto;
+            margin-right: 15px; /* Spacing between logo and text */
+            transition: transform 0.3s ease;
+        }
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* PREVIOUSLY HIDDEN H1 - Now fixed to show alongside logo */
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            padding: 0;
+            color: var(--primary-color); 
+            animation: none; 
+        }
+
+        header nav a {
+            color: var(--dark-bg);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* --- Hero Section --- */
+        .hero-section {
+            background-color: var(--light-bg);
+            text-align: center;
+            padding: 6rem 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .hero-section h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--dark-bg);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 4rem 0;
+        }
+
+        /* Product Section Styling */
+        .product-section {
+            background-color: white;
+            text-align: center;
+        }
+        .product-details {
+            display: flex;
+            align-items: flex-start; 
+            gap: 40px;
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .product-image {
+             max-width: 450px;
+             flex-shrink: 0;
+             overflow: hidden; 
+             border-radius: 10px;
+        }
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-image:hover img {
+            transform: scale(1.05); 
+        }
+
+        .product-info h3 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-info ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+        .product-info ul li {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%23A0522D"><path d="M9 20l-5-5 1.41-1.41L9 17.17l9.59-9.59L20 9l-11 11z"/></svg>') no-repeat left center;
+            background-size: 16px;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+        .highlight {
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+
+        /* --- Pricing Table Styling --- */
+        .pricing-table {
+            width: 100%;
+            margin-top: 2rem;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .pricing-table th, .pricing-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        .pricing-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        .pricing-table tr:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+        .pricing-table .price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .pricing-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+            text-align: left;
+        }
+        
+        /* Image Grid Styling */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 3rem;
+        }
+        .grid-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        .grid-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease-in-out;
+        }
+        .grid-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Payment Options Styling --- */
+        .payment-options-section {
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        .payment-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 2rem auto 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .payment-list li {
+            font-size: 1.1rem;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+        .payment-list li:last-child {
+            border-bottom: none;
+        }
+        .payment-list li strong {
+            color: var(--primary-color);
+        }
+
+
+        /* About and Contact Styling (Simplified for space) */
+        .about-section { background-color: white; text-align: center; }
+        .about-section p { max-width: 800px; margin: 0 auto; font-size: 1.1rem; }
+        .contact-details { display: flex; justify-content: center; gap: 50px; margin-top: 2rem; }
+        .contact-details div { text-align: center; padding: 20px; border-radius: 8px; background-color: var(--light-bg); flex: 1; max-width: 300px; }
+        .contact-details h4 { color: var(--primary-color); margin-bottom: 10px; font-size: 1.25rem; }
+        .contact-details a { text-decoration: none; color: var(--dark-bg); font-weight: 600; transition: color 0.3s; }
+        .contact-details a:hover { color: var(--primary-color); }
+        
+        /* Order Form Styling */
+        .order-section { background-color: white; text-align: center; }
+        .order-form { 
+            max-width: 600px; 
+            margin: 2rem auto 0; 
+            padding: 30px; 
+            border: 2px solid var(--primary-color); 
+            border-radius: 8px; 
+            text-align: left; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--dark-bg); }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="number"], 
+        .form-group textarea { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            font-size: 1rem; 
+            transition: border-color 0.3s; 
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-color); outline: none; }
+        .order-form button { width: 100%; margin-top: 20px; border: none; cursor: pointer; }
+        
+        /* Footer Styling */
+        footer { background-color: var(--dark-bg); color: white; text-align: center; padding: 1.5rem 0; font-size: 0.9rem; }
+        footer p { margin: 5px 0; }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        /* Animation for fade-in on scroll */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform: translateY(20px);
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* --- RESPONSIVENESS (Mobile First) --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .hero-section { padding: 4rem 0; }
+            .hero-section h2 { font-size: 2rem; }
+            header .container { flex-direction: column; }
+            header nav { margin-top: 10px; }
+            header nav a { margin: 0 10px; }
+            .product-details { flex-direction: column; text-align: center; }
+            .product-info { margin-top: 2rem; }
+            .product-info ul { text-align: left; padding-left: 20px; }
+            .section-title { font-size: 2rem; }
+            .contact-details { flex-direction: column; gap: 20px; }
+            .contact-details div { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo-wrapper">
+                <img src="logo.jpg" alt="SS Traditional Kitchen Logo" class="logo-image">
+                <h1>SS Traditional Kitchen</h1> 
+            </a>
+            
+            <nav>
+                <a href="#product">Pricing</a>
+                <a href="#order">Order Now</a>
+                <a href="#payment-options">Payment</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <h2>Taste the Tradition, Feel the Health.</h2>
+            <p>Authentic, homemade **Urad Dal Kaddu Badi** made with **100% natural Indian ingredients**.</p>
+            <a href="#order" class="btn primary-btn">Place Your Order Now</a>
+        </div>
+    </section>
+
+    <section id="product" class="product-section fade-in">
+        <div class="container">
+            <h2 class="section-title">✨ Our Product & Pricing ✨</h2>
+            <div class="product-details">
+                <div class="product-image">
+                    <img src="badi.6.jpg" alt="Urad Dal Kaddu Badi from SS Traditional Kitchen">
+                </div>
+                <div class="product-info">
+                    <h3>Homemade & All Natural</h3>
+                    <p>A cherished recipe passed down through generations. These sun-dried lentil and gourd dumplings are a healthy, versatile addition to any Indian meal.</p>
+                    <ul>
+                        <li><span class="highlight">**Handcrafted**</span>: Made with love in small batches.</li>
+                        <li><span class="highlight">**100% Natural**</span>: Only Urad Dal, Kaddu, and fresh spices—no chemicals.</li>
+                        <li><span class="highlight">**Sun-Dried**</span>: Preserved naturally for a deep, authentic flavor.</li>
+                        <li><span class="highlight">**Protein Rich**</span>: A wholesome way to boost your family's nutrition.</li>
+                        <li><span class="highlight">**USED IN**</span>: Every dish you make in your home, generally in Nimona ki sabzi And aalu Baigan ki sabzi</li>
+                    </ul>
+
+                    <h4>Pricing (Per Pack)</h4>
+                    <table class="pricing-table">
+                        <thead>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Price</th>
+                                <th>Best Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>250 Grams</td>
+                                <td class="price">₹110</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>500 Grams</td>
+                                <td class="price">₹190</td>
+                                <td>✅ Save ₹30</td>
+                            </tr>
+                            <tr>
+                                <td>1 Kilogram</td>
+                                <td class="price">₹400</td>
+                                <td>✅ Save ₹40</td>
+                            </tr>
+                            <tr>
+                                <td>5 Kilograms</td>
+                                <td class="price">₹2000</td>
+                                <td>✅ Save ₹200 + 1/2kg Free</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="pricing-note">
+                        *Shipping charges are extra and will be calculated based on your address.
+                    </p>
+                    <a href="#order" class="btn secondary-btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment-options" class="payment-options-section fade-in">
+        <div class="container">
+            <h2 class="section-title">🔒 Simple Payment Options</h2>
+            <p>Once you place your order, we will calculate shipping and send you the final bill with the following easy payment options:</p>
+            <ul class="payment-list">
+                <li>**UPI Payment:** (Google Pay, PhonePe, Paytm, etc.) - **Fastest Method**</li>
+                <li>**Direct Bank Transfer (NEFT/IMPS)**</li>
+                <li>**PayPal** (For international orders, if applicable)</li>
+            </ul>
+            <p style="margin-top: 20px; font-weight: 600;">**Cash on Delivery (COD) is NOT available.** Payment must be confirmed before dispatch.</p>
+            <a href="#order" class="btn primary-btn">Ready to Order? Click Here</a>
+        </div>
+    </section>
+
+    <section id="order" class="order-section fade-in">
+        <div class="container">
+            <h2 class="section-title">📦 Place Your Order</h2>
+            <p>Fill out the form below to confirm your quantity. **After submission, please check your email** for the final price (including shipping) and a secure **Payment Link** from us within 2 hours.</p>
+
+            <form action="https://formspree.io/f/xwpwlylb" method="POST" class="order-form">
+                <input type="hidden" name="_subject" value="New Urad Dal Kaddu Badi Order from SS Traditional Kitchen"> 
+                
+                <div class="form-group">
+                    <label for="quantity">Quantity (e.g., 500 grams or 1 kg)</label>
+                    <input type="text" id="quantity" name="Quantity" placeholder="e.g., 500 grams or 2 x 1kg packs" required>
+                </div>
+                
+                <hr style="border-color: #eee; margin: 20px 0;">
+
+                <div class="form-group">
+                    <label for="name">Your Full Name</label>
+                    <input type="text" id="name" name="Name" placeholder="Full Name" required >
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email (For Payment & Confirmation)</label>
+                    <input type="email" id="email" name="Email" placeholder="Enter your Email carefully so that we can connect" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number (Required for Delivery)</label>
+                    <input type="tel" id="phone" name="Phone" placeholder="e.g.9519188256">
+                </div>
+                <div class="form-group">
+                    <label for="address">Full Shipping Address (Include PIN Code)</label>
+                    <textarea id="address" name="Shipping Address" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Special Requests/Notes (Optional)</label>
+                    <textarea id="notes" name="Notes" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn primary-btn">Confirm Order & Get Payment Details</button>
+                <p style="text-align: center; font-size: 0.85rem; margin-top: 10px;">*The transaction will be finalized via a secure payment link sent to your email.</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Pure Ingredients, Traditional Process</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">See the quality that goes into every single Badi.</p>
+            <div class="image-grid">
+                <div class="grid-item">
+                    <img src="badi.5.jpg" alt="Fresh Urad Dal Ingredient">
+                </div>
+                <div class="grid-item">
+                    <img src="badi.4.jpg" alt="Kaddu Gourd Ingredient">
+                </div>
+                <div class="grid-item">
+                    <img src="badi.3.jpg" alt="Badi drying in the sun">
+                </div>
+                <div class="grid-item">
+                    <img src="badi.7.jpg" alt="Finished Badi ready for packaging">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section fade-in">
+        <div class="container">
+            <h2 class="section-title">SS Traditional Kitchen Story</h2>
+            <p>**SS Traditional Kitchen** was founded on a simple desire: to bring **authentic, natural Indian food traditions** back to the modern table. We believe that the best food comes from simple, pure ingredients and recipes perfected over time. Our Urad Dal Kaddu Badi is a testament to this philosophy—a piece of India's culinary heart, made for your home.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>We're happy to answer any questions or discuss wholesale opportunities.</p>
+            <div class="contact-details">
+                <div>
+                    <h4>📧 Email Us</h4>
+                    <a href="mailto:sstraditional.kitchen@gmail.com">sstraditional.kitchen@gmail.com</a>
+                    <p>We typically respond within 24 hours.</p>
+                </div>
+                <div>
+                    <h4>📞 Call Us</h4>
+                    <a href="tel:+919519188256">+91 9519188256</a><br>
+                    <a href="tel:+917905443089">+91 7905443089</a>
+                    <p>Second one is my Whatsapp number, feel free to connect there also.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SS Traditional Kitchen. Homemade & Natural Indian Delicacies.</p>
+            <p>Made with Love, From India.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -100px 0px',
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
